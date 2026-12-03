@@ -88,7 +88,7 @@ class SeriesFolder(FolderABC):
         return sorted(matching)
 
     @classmethod
-    def from_path(cls, path: Path) -> "SeriesFolder":
+    def from_path(cls, path: Path) -> SeriesFolder:
         """Create a SeriesFolder instance from a directory path."""
         # use regex to match path.name
         key_match = re.match(SERIES_REGEX, path.name)

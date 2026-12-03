@@ -149,7 +149,7 @@ def get_video_length(path: Path | bytes) -> float:
         for candidate in candidates:
             try:
                 value = float(candidate)
-            except (TypeError, ValueError):
+            except TypeError, ValueError:
                 continue
             if math.isfinite(value) and value >= 0:
                 duration = value

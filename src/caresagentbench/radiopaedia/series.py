@@ -57,7 +57,7 @@ class StudySpec:
     series: list[SeriesSpec] = field(default_factory=list)
 
     @classmethod
-    def from_dict(cls, data: dict) -> "StudySpec":
+    def from_dict(cls, data: dict) -> StudySpec:
         return cls(
             study_id=data["study_id"],
             modality=data["modality"],
@@ -65,7 +65,7 @@ class StudySpec:
         )
 
     @classmethod
-    def from_path(cls, path: Path) -> "StudySpec":
+    def from_path(cls, path: Path) -> StudySpec:
         return cls.from_dict(json.loads(path.read_text(encoding="utf-8")))
 
     def dump_to(self, path: Path) -> None:

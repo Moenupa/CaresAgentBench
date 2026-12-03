@@ -34,7 +34,7 @@ class CaseFolder(FolderABC):
             study_folder.sanity_check()
 
     @classmethod
-    def from_path(cls, path: Path) -> "CaseFolder":
+    def from_path(cls, path: Path) -> CaseFolder:
         assert path.exists() and path.is_dir()
 
         return cls(parent=path.parent, casename=path.name)
@@ -248,7 +248,7 @@ class CaseFolder(FolderABC):
         return study.get_url_from_id(image_id)
 
     @staticmethod
-    def scan_cases(root: Path, offset: int = 0) -> "dict[int, CaseFolder]":
+    def scan_cases(root: Path, offset: int = 0) -> dict[int, CaseFolder]:
         """Index case directories under ``caseroot`` into positional case IDs."""
         cases = {}
 

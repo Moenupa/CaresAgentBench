@@ -45,8 +45,8 @@ class MedImgModality(StrEnum):
 
     @classmethod
     def from_str(
-        cls, s: str, whitelist: "list[MedImgModality] | None" = None
-    ) -> "MedImgModality":
+        cls, s: str, whitelist: list[MedImgModality] | None = None
+    ) -> MedImgModality:
         whitelist = whitelist or MedImgModality.served_modalities()
 
         token = s.strip().casefold()
@@ -58,7 +58,7 @@ class MedImgModality(StrEnum):
         )
 
     @staticmethod
-    def matches(mod: "MedImgModality", other: str) -> bool:
+    def matches(mod: MedImgModality, other: str) -> bool:
         # 1. remove any space from 'other'
         # 2. case insensitive
         # 3. ignore '-' and '_'
@@ -69,7 +69,7 @@ class MedImgModality(StrEnum):
 
     @staticmethod
     @cache
-    def served_modalities() -> list["MedImgModality"]:
+    def served_modalities() -> list[MedImgModality]:
         selected_mods = os.getenv("MOD")
         if selected_mods is None or not selected_mods.strip():
             # return all

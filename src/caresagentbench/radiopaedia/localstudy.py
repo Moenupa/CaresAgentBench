@@ -63,7 +63,7 @@ class StudyFolder(FolderABC):
         return {s.series_id: s for s in study_spec.series}
 
     @classmethod
-    def from_path(cls, study_dir: Path) -> "StudyFolder":
+    def from_path(cls, study_dir: Path) -> StudyFolder:
         match = re.match(STUDY_REGEX, study_dir.name)
         if match is None:
             logger.error(f"Invalid study dir: {study_dir.name}")

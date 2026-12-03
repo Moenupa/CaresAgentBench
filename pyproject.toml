@@ -14,7 +14,6 @@ dependencies = [
     # mcp serving
     "pillow>=11,<13",
     "fastmcp>=4.0.5",
-    "caresmcp",
     "filetype",
 ]
 
