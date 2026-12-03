@@ -1,0 +1,20 @@
+model = "gpt-6-luna"
+model_provider = "oopenai"
+check_for_update_on_startup = false
+model_context_window = 1050000
+
+[marketplaces.codex-observability-plugin]
+source_type = "git"
+source = "https://github.com/langfuse/codex-observability-plugin.git"
+
+[features]
+hooks = true
+
+[plugins."tracing@codex-observability-plugin"]
+enabled = true
+
+[hooks.state]
+
+[hooks.state."tracing@codex-observability-plugin:hooks/hooks.json:stop:0:0"]
+trusted_hash = "sha256:69a05cbfa6984ec5f1433343b45480d5239c119e7332ae863f9865edc2efec74"
+trusted_content_hash = "sha256:f8112f4fac96878e77429ad0bda9b766822d00717df91f99dcbf6c589d0c15fd"

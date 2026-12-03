@@ -1,8 +1,6 @@
 import os
 from pathlib import Path
 
-PROVIDER = os.getenv("PROVIDER", "openrouter")
-
 # for mcp serving
 WORKUP_PROMPT = """
 You are the diagnosing clinician for one anonymized case, identified by the assigned `caseid`. Work the case up as you would in clinical practice.

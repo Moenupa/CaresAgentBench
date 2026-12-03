@@ -21,7 +21,7 @@ def batch(
     *,
     tag: str = typer.Option("v0", envvar="TAG"),
     agents: list[Path] = [Path("codex")],  # noqa: B006
-    provider: str | None = None,
+    provider: str = typer.Option("openai", envvar="PROVIDER"),
     model: Literal[
         "DeepSeek-V4.1-Flash-1017",
         "gpt-6-luna",
@@ -37,7 +37,6 @@ def batch(
 ):
     from .agentadapter import parse_effort
     from .cmd import run_cmd
-    from .constants import PROVIDER
 
     for agent in agents:
         workdir = Path(tag) / agent / f"{model}-{effort}"
@@ -45,10 +44,14 @@ def batch(
             raise typer.BadParameter(f"Exists: {workdir}")
         workdir.mkdir(parents=True, exist_ok=True)
 
+        # a special bypass because codex reserves the 'openai' provider
+        if provider == "openai" and agent.name == "codex":
+            provider = "oopenai"
+
         run_cmd(
             [
                 f"RUN={tag}-{effort}-{agent.name}",
-                f"PROVIDER={provider or PROVIDER}",
+                f"PROVIDER={provider}",
                 f"MODEL={model}",
                 f"EFFORT={parse_effort(effort, agent.name)}",
                 "sbatch",
