@@ -1,0 +1,62 @@
+from pathlib import Path
+from typing import Literal
+
+import typer
+
+app = typer.Typer()
+
+
+@app.command()
+def time(jobids: list[int]):
+    from .slurm import wall_time
+
+    for jobid in jobids:
+        n_jobs, time_s = wall_time(jobid=jobid)
+        print(jobid, n_jobs, f"{time_s:.2f}sec")
+
+
+@app.command()
+def batch(
+    end: int,
+    *,
+    tag: str = typer.Option("v0", envvar="TAG"),
+    agents: list[Path] = [Path("codex")],  # noqa: B006
+    provider: str | None = None,
+    model: Literal[
+        "DeepSeek-V4.1-Flash-1017",
+        "gpt-6-luna",
+        "gpt-6-sol",
+        "claude-sonnet-5-5",
+    ] = typer.Option("DeepSeek-V4.1-Flash-1017", envvar="MODEL"),
+    effort: Literal["none", "low", "medium", "high", "xhigh", "max"] = typer.Option(
+        "high", envvar="EFFORT"
+    ),
+    worker: int = typer.Option(1, envvar="WORKER"),
+    exe: bool = False,
+    args: str = "",
+):
+    from .agentadapter import parse_effort
+    from .cmd import run_cmd
+    from .constants import PROVIDER
+
+    for agent in agents:
+        workdir = Path(tag) / agent / f"{model}-{effort}"
+        if workdir.exists() and any(workdir.iterdir()):
+            raise typer.BadParameter(f"Exists: {workdir}")
+        workdir.mkdir(parents=True, exist_ok=True)
+
+        run_cmd(
+            [
+                f"RUN={tag}-{effort}-{agent.name}",
+                f"PROVIDER={provider or PROVIDER}",
+                f"MODEL={model}",
+                f"EFFORT={parse_effort(effort, agent.name)}",
+                "sbatch",
+                f"{args}",
+                f"--chdir {workdir}",
+                f"--job-name {agent}",
+                f"--array 0-{end - 1}%{worker}",
+                "jobarr.sbatch",
+            ],
+            exe,
+        )
