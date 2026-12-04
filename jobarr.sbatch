@@ -1,6 +1,6 @@
 #!/bin/sh
-#SBATCH -o ../logs/%x/%A/%a.out
-#SBATCH -e ../logs/%x/%A/%a.err
+#SBATCH -o ../logs/%A/%a.out
+#SBATCH -e ../logs/%A/%a.err
 #SBATCH -t 1-00:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1

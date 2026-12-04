@@ -35,29 +35,26 @@ def batch(
     exe: bool = False,
     args: str = "",
     context_len: int = 1_050_000,
+    rootdir: Path = Path("."),
 ):
-    from .agentadapter import parse_effort
+    from .agentadapter import parse_effort, parse_provider
     from .cmd import run_cmd
 
     for agent in agents:
-        workdir = Path(tag) / agent / f"{model}-{effort}"
+        workdir = rootdir / tag / agent / f"{model}-{effort}"
         if workdir.exists() and any(workdir.iterdir()):
             raise typer.BadParameter(f"Exists: {workdir}")
         workdir.mkdir(parents=True, exist_ok=True)
 
-        # a special bypass because codex reserves the 'openai' provider
-        if provider == "openai" and agent.name == "codex":
-            provider = "oopenai"
-
         run_cmd(
             [
                 f"RUN={tag}-{effort}-{agent.name}",
-                f"PROVIDER={provider}",
+                f"PROVIDER={parse_provider(provider, agent.name)}",
                 f"MODEL={model}",
                 f"EFFORT={parse_effort(effort, agent.name)}",
                 f"CONTEXT_LEN={context_len}",
                 "sbatch",
-                f"{args}",
+                args,
                 f"--chdir {workdir}",
                 f"--job-name {agent}",
                 f"--array 0-{end - 1}%{worker}",
