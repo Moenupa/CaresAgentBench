@@ -88,9 +88,7 @@ active_provider: openai
 providers:
   openai:
     enabled: true
-    configured: true
-  openrouter:
-    enabled: true
+    model: gpt-6-luna
     configured: true
 GOOSE_MODE: auto
 GOOSE_TELEMETRY_ENABLED: false

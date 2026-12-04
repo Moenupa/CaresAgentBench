@@ -21,7 +21,7 @@ def batch(
     *,
     tag: str = typer.Option("v0", envvar="TAG"),
     agents: list[Path] = [Path("codex")],  # noqa: B006
-    provider: str = typer.Option("openai", envvar="PROVIDER"),
+    provider: str = "openai",
     model: Literal[
         "DeepSeek-V4.1-Flash-1017",
         "gpt-6-luna",
@@ -34,6 +34,7 @@ def batch(
     worker: int = typer.Option(1, envvar="WORKER"),
     exe: bool = False,
     args: str = "",
+    context_len: int = 1_050_000,
 ):
     from .agentadapter import parse_effort
     from .cmd import run_cmd
@@ -54,6 +55,7 @@ def batch(
                 f"PROVIDER={provider}",
                 f"MODEL={model}",
                 f"EFFORT={parse_effort(effort, agent.name)}",
+                f"CONTEXT_LEN={context_len}",
                 "sbatch",
                 f"{args}",
                 f"--chdir {workdir}",
