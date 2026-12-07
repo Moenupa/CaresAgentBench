@@ -235,14 +235,13 @@ class Replay:
             The replay with synchronized step times and report boundaries.
         """
         case = Case.from_json(path)
-        checkpoints = {value.isoformat() for value in load_checkpoints(path)}
 
         admitted_at = _timestamp(case.admission.admittime)
         discharged_at = _timestamp(case.retrospective.discharge.dischtime)
         if discharged_at <= admitted_at:
             raise ValueError("Discharge must occur after admission.")
 
-        extra_times = tuple(_timestamp(value) for value in checkpoints)
+        extra_times = tuple(v for v in load_checkpoints(path))
         if any(current >= following for current, following in pairwise(extra_times)):
             raise ValueError("Checkpoints must increase strictly.")
 
@@ -349,7 +348,7 @@ def load_checkpoints(path: Path) -> list[datetime]:
         raise ValueError(f"Empty: {sidecar}")
 
     values = []
-    for line in sidecar.read_text().split():
+    for line in sidecar.read_text().splitlines():
         value = line.strip()
         if not value or value.startswith("#"):
             continue
